@@ -1,0 +1,49 @@
+{
+  "run_date": "2026-03-29 13:36:42",
+  "date_min": "2016-01-11 17:00:00",
+  "date_max": "2016-05-27 18:00:00",
+  "records_after_feature_engineering": 19717,
+  "train_records": 15773,
+  "test_records": 3944,
+  "missing_before": 0,
+  "missing_after": 0,
+  "missing_strategy": "Linear interpolation + train-median imputation",
+  "outlier_strategy": "Exponential Moving Average (span=5) smoothing for outliers",
+  "outlier_columns_capped": 55,
+  "best_scaler": "MinMaxScaler",
+  "best_deep_model_before_opt": "GRU",
+  "best_deep_model_after_opt": "GRU",
+  "tuning_method": "Optuna (TPE)",
+  "optuna_trials": 25,
+  "optuna_search_space": {
+    "seq_len": "12-72 step 6",
+    "hidden_size": "32-384 step 32",
+    "num_layers": "1-4",
+    "dropout": "0.05-0.5",
+    "lr": "1e-6 to 5e-4 (log)",
+    "batch_size": [
+      32,
+      48,
+      64,
+      96,
+      128,
+      136,
+      148
+    ],
+    "optimizer": [
+      "Adam",
+      "AdamW",
+      "RMSprop"
+    ],
+    "weight_decay": "1e-8 to 1e-6 (log)",
+    "epochs": "60-100 step 5",
+    "patience": "4-8 step 1"
+  },
+  "optimized_metrics": {
+    "MAE": 16.306663513183594,
+    "RMSE": 32.80153274536133,
+    "MAPE": 14.992252349853516,
+    "R2": 0.766132578183985
+  },
+  "device": "cuda"
+}
